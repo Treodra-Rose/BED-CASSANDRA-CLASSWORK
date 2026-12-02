@@ -45,16 +45,25 @@ const dbConfig = {
   },
 };
 
-app.get('/db-test', async (req, res) => {
+app.get("/db-test", async (req, res) => {
   try {
     const pool = await sql.connect({
-      server: 'localhost',
+      server: "localhost",
       port: 1433,
-      database: 'NPBookstore',
-      user: 'Cassandra2',
-      password: 'Cassandra',
+      database: "NPBookstore",
+      user: "Cassandra2",
+      password: "Cassandra",
       options: { trustServerCertificate: true },
     });
+    const result = await pool
+      .request()
+      .query("SELECT COUNT(*) AS Total FROM Author");
+    await pool.close();
+    res.json({ connected: true, authors: result.recordset[0].Total });
+  } catch (err) {
+    res.status(500).json({ connected: false, error: err.message });
+  }
+});
 
 app.get("/authors", async (req, res) => {
   let connection;
