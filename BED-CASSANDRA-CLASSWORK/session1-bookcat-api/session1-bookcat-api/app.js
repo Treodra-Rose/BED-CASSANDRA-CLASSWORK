@@ -45,17 +45,16 @@ const dbConfig = {
   },
 };
 
-// app.get("/db-test", async (req, res) => {
-//   try {
-//     const pool = await sql.connect({
-//       server: "localhost",
-//       port: 1433,
-//       database: "NPBookstore",
-//       user: "Cassandra2",
-//       password: "Cassandra",
-//       options: { trustServerCertificate: true },
-//     });
-//   }
+app.get('/db-test', async (req, res) => {
+  try {
+    const pool = await sql.connect({
+      server: 'localhost',
+      port: 1433,
+      database: 'NPBookstore',
+      user: 'Cassandra2',
+      password: 'Cassandra',
+      options: { trustServerCertificate: true },
+    });
 
 app.get("/authors", async (req, res) => {
   let connection;
