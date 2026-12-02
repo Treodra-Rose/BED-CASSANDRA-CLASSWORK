@@ -1,6 +1,8 @@
-const express = require("express");
-const sql = require("mssql"); // new line
 const app = express();
+const express = require("express");
+const sql = require("mssql");
+const dbConfig = require("./dbConfig");
+app.use(express.json());
 require("dotenv").config();
 
 const port = 3000;
