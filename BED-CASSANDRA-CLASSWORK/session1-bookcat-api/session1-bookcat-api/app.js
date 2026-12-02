@@ -123,7 +123,6 @@ app.get("/authors/:id", async (req, res) => {
 
 app.post("/authors", async (req, res) => {
   const { id, name } = req.body;
-
   let connection;
   try {
     connection = await sql.connect(dbConfig);
@@ -217,6 +216,22 @@ app.delete("/authors/:id", async (req, res) => {
         console.error("Error closing connection:", closeErr);
       }
     }
+  }
+});
+
+app.get("/books", async (req, res) => {
+  let connection;
+  try {
+    connection = await sql.connect(dbConfig);
+    const result = await connection
+      .request()
+      .query("SELECT ISBN, Title, YearPublish, PublisherID, BookCat FROM Book");
+    res.status(200).json(result.recordset);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: "Database error" });
+  } finally {
+    if (connection) await connnection.close();
   }
 });
 
