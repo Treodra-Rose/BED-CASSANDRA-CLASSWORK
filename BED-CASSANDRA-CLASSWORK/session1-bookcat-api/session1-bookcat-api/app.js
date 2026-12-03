@@ -44,8 +44,8 @@ app.get("/about", (req, res) => {
 const dbConfig = {
   server: process.env.localhost,
   database: process.env.NPBookstore,
-  user: process.env.Cassandra2,
-  password: process.env.Cassandra,
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
   port: parseInt(process.env.DB_PORT) || 1433,
   options: {
     trustServerCertificate: true,
