@@ -1,4 +1,3 @@
-const app = express();
 const express = require("express");
 const sql = require("mssql");
 // const dbConfig = require("./dbConfig");
@@ -7,6 +6,7 @@ const copySchema = Joi.object({
   isbn: Joi.string().length(10).required(),
   copyNo: Joi.number().integer().min(1).required(),
 });
+const app = express();
 app.use(express.json());
 require("dotenv").config();
 
@@ -42,8 +42,8 @@ app.get("/about", (req, res) => {
 // };
 
 const dbConfig = {
-  server: process.env.localhost,
-  database: process.env.NPBookstore,
+  server: process.env.DB_SERVER,
+  database: process.env.DB_DATABASE,
   user: process.env.DB_USER,
   password: process.env.DB_PASSWORD,
   port: parseInt(process.env.DB_PORT) || 1433,
